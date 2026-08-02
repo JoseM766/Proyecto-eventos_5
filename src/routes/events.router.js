@@ -1,8 +1,12 @@
 import { Router } from "express";
-import { getEvents } from "../controllers/events.controller.js";
+import { getEvents, createEvent, updateEvent } from "../controllers/events.controller.js";
+import { authenticate } from "../middlewares/auth.middleware.js";
+import { authorize } from "../middlewares/authorize.middleware.js";
 
 const router = Router();
 
-router.get("/", getEvents);
+router.get("/", getEvents); // público, cualquiera puede consultar eventos
+router.post("/", authenticate, authorize(["organizer", "admin"]), createEvent);
+router.put("/:id", authenticate, authorize(["organizer", "admin"]), updateEvent);
 
 export default router;

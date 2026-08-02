@@ -9,3 +9,5 @@ export const usersDao = {
     return await User.create(userData);
   },
 };
+
+export const findAllUsers = () => User.find();

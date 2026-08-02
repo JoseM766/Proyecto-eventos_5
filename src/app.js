@@ -4,6 +4,7 @@ import passport from "passport";
 import "./config/passport.config.js"; // registra las estrategias (efecto secundario del import)
 import eventsRouter from "./routes/events.router.js";
 import sessionsRouter from "./routes/sessions.router.js";
+import usersRouter from "./routes/users.router.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/events", eventsRouter);
 app.use("/api/sessions", sessionsRouter);
+app.use("/api/users", usersRouter);
 
 app.use((req, res) => {
   res.status(404).json({ status: "error", message: "Ruta no encontrada" });

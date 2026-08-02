@@ -1,9 +1,6 @@
-// En esta etapa no hay conexión real a MongoDB todavía.
-// El DAO devuelve una lista vacía; en próximas entregas se
-// conectará con el modelo Event vía Mongoose.
+import Event from "../models/Event.js";
 
-export const eventsDao = {
-  getAll: async () => {
-    return [];
-  },
-};
+export const createEvent = (eventData) => Event.create(eventData);
+export const findEventById = (id) => Event.findById(id);
+export const findAllEvents = () => Event.find();
+export const updateEventById = (id, updateData) => Event.findByIdAndUpdate(id, updateData, { new: true });

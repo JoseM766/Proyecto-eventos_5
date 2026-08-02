@@ -7,3 +7,5 @@ export const findUserByEmail = async (email) => {
 export const createUser = async (userData) => {
   return await usersDao.create(userData);
 };
+
+export const findAllUsers = () => usersDao.findAllUsers();
